@@ -808,15 +808,14 @@
 
     .card-subtitle {
       display: block;
-      margin-top: 0.15rem;
+      margin-top: 0.25rem;
+      font-family: 'Source Sans Serif 4', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       font-weight: 400;
       font-size: 0.95rem;
     }
 
-    /* --- Cartão sem imagem (provisório) --- */
-    .carica-placeholder { display:flex; align-items:center; justify-content:center; background:#ecebe6; }
-    .carica-placeholder img { display:none; }
-    .carica-placeholder::after { content:"Habitar 3"; font-family:'Rubik',sans-serif; font-weight:700; font-size:0.8rem; letter-spacing:0.15em; text-transform:uppercase; color:#b5b2aa; }
+    /* --- Cartão sem imagem: espaço vazio para manter o alinhamento --- */
+    .carica-placeholder { background: transparent; }
   </style>
 </head>
 <body>
@@ -856,7 +855,6 @@
           <div class="card-content">
             <p class="card-section">Investigação e reportagem</p>
             <h3 class="card-title">O Papel e o Lugar<span class="card-subtitle">Centro Popular Trabalhadores do Areinho</span></h3>
-            <p class="card-author">Por Renato Araújo Soeiro</p>
           </div>
         </article>
         <article class="edicao-card">
@@ -864,7 +862,6 @@
           <div class="card-content">
             <p class="card-section">Investigação e reportagem</p>
             <h3 class="card-title">Vão aguentando<span class="card-subtitle">Conversa com Paulo Rodrigues, presidente da Federação das Coletividades</span></h3>
-            <p class="card-author">Por Nuno Henriques e Renato Araújo Soeiro</p>
           </div>
         </article>
         <article class="edicao-card">
@@ -911,7 +908,7 @@
           <div class="carica"><img src="ilustracoes/intersticios.png" alt="Ilustração da crónica Interstícios"></div>
           <div class="card-content">
             <p class="card-section">Crónica · Interstícios</p>
-            <h3 class="card-title">100 Lusíadas em ucraniano e a crise da habituação</h3>
+            <h3 class="card-title">100 Lusíadas em ucraniano<br>e a crise da habituação</h3>
             <p class="card-author">Borges de Moura</p>
           </div>
         </article>
@@ -1136,7 +1133,6 @@
           <div class="card-content">
             <p class="card-section">Investigação e reportagem</p>
             <h3 class="card-title">Vou fazer Cajónes<span class="card-subtitle">Conversa com José Ribeiro</span></h3>
-            <p class="card-author">Por Renato Araújo Soeiro</p>
           </div>
         </article>
         <article class="edicao-card">
