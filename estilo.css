@@ -658,6 +658,7 @@ body {
   padding: 4vh 4vw;
   background: rgba(22, 22, 20, 0.92);
   cursor: zoom-out;
+  touch-action: pan-y;
 }
 
 .lightbox.open {
@@ -831,3 +832,43 @@ h1.evento-name { font-size: 2rem; line-height: 1.2; }
 
 .evento-name a { color: inherit; text-decoration: none; }
 .evento-name a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+/* --- Galeria: botões e contador --- */
+.lightbox img { cursor: pointer; }
+.lb-prev, .lb-next, .lb-close {
+  position: absolute;
+  border: 0;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  font-size: 2.4rem;
+  line-height: 1;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease;
+}
+.lb-prev:hover, .lb-next:hover, .lb-close:hover { background: rgba(255, 255, 255, 0.28); }
+.lb-prev { left: 1.2rem; top: 50%; transform: translateY(-50%); padding-bottom: 0.25rem; }
+.lb-next { right: 1.2rem; top: 50%; transform: translateY(-50%); padding-bottom: 0.25rem; }
+.lb-close { top: 1rem; right: 1rem; font-size: 2rem; width: 2.6rem; height: 2.6rem; }
+.lb-prev[hidden], .lb-next[hidden], .lb-counter[hidden] { display: none; }
+.lb-counter {
+  position: absolute;
+  bottom: 1rem;
+  left: 0;
+  right: 0;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+}
+@media (max-width: 600px) {
+  .lightbox { padding: 7vh 2vw; }
+  .lb-prev, .lb-next { width: 2.4rem; height: 2.4rem; font-size: 1.9rem; background: rgba(0, 0, 0, 0.35); }
+  .lb-prev { left: 0.4rem; }
+  .lb-next { right: 0.4rem; }
+}
