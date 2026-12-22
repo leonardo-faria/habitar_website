@@ -1,3 +1,35 @@
+// --- Modo claro / escuro ---
+(function () {
+  var root = document.documentElement, header = document.querySelector('.site-header');
+  if (!header) return;
+  var LUA = '<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/>';
+  var SOL = '<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5"/>';
+  var b = document.createElement('button');
+  b.type = 'button'; b.className = 'tema-btn';
+  header.appendChild(b);
+
+  function guardado() { try { return localStorage.getItem('tema'); } catch (e) { return null; } }
+  function aplicar(t) {
+    root.setAttribute('data-tema', t);
+    var escuro = t === 'escuro', nome = escuro ? 'Mudar para modo claro' : 'Mudar para modo escuro';
+    b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (escuro ? SOL : LUA) + '</svg>';
+    b.setAttribute('aria-label', nome); b.title = nome;
+  }
+  aplicar(root.getAttribute('data-tema') === 'escuro' ? 'escuro' : 'claro');
+
+  b.addEventListener('click', function () {
+    var t = root.getAttribute('data-tema') === 'escuro' ? 'claro' : 'escuro';
+    aplicar(t);
+    try { localStorage.setItem('tema', t); } catch (e) {}
+  });
+
+  // sem escolha feita, acompanha o aparelho
+  var mq = window.matchMedia && matchMedia('(prefers-color-scheme: dark)');
+  if (mq && mq.addEventListener) mq.addEventListener('change', function (e) {
+    if (!guardado()) aplicar(e.matches ? 'escuro' : 'claro');
+  });
+})();
+
 (function () {
   var hero = document.querySelector('.hero');
   var cue = document.querySelector('.scroll-cue');

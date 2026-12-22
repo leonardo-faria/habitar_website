@@ -1,10 +1,62 @@
+/* Cores do site. Modo claro aqui; modo escuro logo a seguir. */
+:root {
+  color-scheme: light;
+  --tinta: #1a1a1a;
+  --texto-1: #444;
+  --texto-2: #4a4a4a;
+  --texto-3: #555;
+  --texto-4: #666;
+  --texto-5: #777;
+  --texto-6: #888;
+  --texto-7: #999;
+  --legenda-1: #aaa;
+  --legenda-2: #b0b0b0;
+  --legenda-3: #b3b3b3;
+  --legenda-4: #8a8880;
+  --linha-1: #e6e5e0;
+  --linha-2: #ddd;
+  --linha-3: #ccc;
+  --linha-4: #b3b1a9;
+  --caixa: #e3e2dd;
+  --azulejo: #f5f0ed;
+  --fundo: #ffffff;
+  --fundo-topo: rgba(255, 255, 255, 0.88);
+  --linha-caixa: rgba(0, 0, 0, 0.12);
+  --linha-4x: #c9c5bd;
+}
+
+html[data-tema="escuro"] {
+  color-scheme: dark;
+  --tinta: #f2efe9;
+  --texto-1: #d6d2ca;
+  --texto-2: #d0ccc4;
+  --texto-3: #c4c0b8;
+  --texto-4: #b5b1a9;
+  --texto-5: #a8a49c;
+  --texto-6: #9d998f;
+  --texto-7: #969289;
+  --legenda-1: #928e85;
+  --legenda-2: #908c83;
+  --legenda-3: #908c83;
+  --legenda-4: #9d998f;
+  --linha-1: #393631;
+  --linha-2: #4a4741;
+  --linha-3: #5a564f;
+  --linha-4: #726d64;
+  --caixa: #292724;
+  --azulejo: #e9e4dc;
+  --fundo: #1c1b19;
+  --fundo-topo: rgba(28, 27, 25, 0.88);
+  --linha-caixa: rgba(255, 255, 255, 0.14);
+  --linha-4x: #726d64;
+}
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
 html { scroll-behavior: smooth; }
 
 html, body {
   height: 100%;
-  background: #ffffff;
+  background: var(--fundo);
   font-family: 'Source Sans Serif 4', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }
 
@@ -53,7 +105,7 @@ body {
   font-size: 1.9rem;
   font-weight: 700;
   font-family: 'Rubik', sans-serif;
-  color: #1a1a1a;
+  color: var(--tinta);
   margin-bottom: 1.2rem;
 }
 
@@ -62,14 +114,14 @@ body {
   display: block;
   width: 60px;
   height: 1px;
-  background: #ddd;
+  background: var(--linha-2);
   margin-top: 1rem;
 }
 
 .section p {
   font-size: 1.05rem;
   line-height: 1.7;
-  color: #555;
+  color: var(--texto-3);
 }
 
 @media (max-width: 600px) {
@@ -98,7 +150,7 @@ body {
   content: "";
   position: absolute;
   inset: 0;
-  background: rgba(255, 255, 255, 0.88);
+  background: var(--fundo-topo);
   -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
   -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent 100%);
@@ -135,7 +187,7 @@ body {
   font-size: 1.2rem;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: #1a1a1a;
+  color: var(--tinta);
   text-decoration: none;
   position: relative;
 }
@@ -147,7 +199,7 @@ body {
   left: 50%;
   width: 0;
   height: 1px;
-  background: #1a1a1a;
+  background: var(--tinta);
   transform: translateX(-50%);
   transition: width 0.3s ease;
 }
@@ -166,7 +218,7 @@ body {
 .site-nav a {
   font-size: 0.9rem;
   letter-spacing: 0.04em;
-  color: #555;
+  color: var(--texto-3);
   text-decoration: none;
   transition: color 0.2s ease;
   position: relative;
@@ -179,13 +231,13 @@ body {
   left: 50%;
   width: 0;
   height: 1px;
-  background: #1a1a1a;
+  background: var(--tinta);
   transform: translateX(-50%);
   transition: width 0.3s ease;
 }
 
 .site-nav a:hover {
-  color: #1a1a1a;
+  color: var(--tinta);
 }
 
 .site-nav a:hover::after {
@@ -221,7 +273,7 @@ body {
   align-items: center;
   gap: 1rem;
   text-decoration: none;
-  color: #888;
+  color: var(--texto-6);
   pointer-events: auto;
   opacity: 0;
   animation: fadein 1s ease forwards;
@@ -238,7 +290,7 @@ body {
 .scroll-cue .scroll-arrow {
   width: 24px;
   height: 24px;
-  color: #b3b3b3;
+  color: var(--legenda-3);
   animation: bob 1.8s ease-in-out infinite;
   transition: color 0.2s ease;
 }
@@ -246,7 +298,7 @@ body {
 .scroll-cue .scroll-arrow svg { display: block; width: 100%; height: 100%; }
 
 .scroll-cue:hover .scroll-label,
-.scroll-cue:hover .scroll-arrow { color: #1a1a1a; }
+.scroll-cue:hover .scroll-arrow { color: var(--tinta); }
 
 @keyframes bob {
   0%, 100% { transform: translateY(0); }
@@ -270,7 +322,7 @@ body {
   font-size: 0.72rem;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: #aaa;
+  color: var(--legenda-1);
 }
 
 .edicao-grid {
@@ -279,7 +331,7 @@ body {
   align-items: center;
   gap: 2.9rem 3.4rem;
   /* light spine separating the two columns */
-  background-image: linear-gradient(#e6e5e0, #e6e5e0);
+  background-image: linear-gradient(var(--linha-1), var(--linha-1));
   background-size: 1px 100%;
   background-position: center top;
   background-repeat: no-repeat;
@@ -319,7 +371,7 @@ body {
   font-size: 0.62rem;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: #b0b0b0;
+  color: var(--legenda-2);
 }
 
 .card-title {
@@ -328,13 +380,13 @@ body {
   font-weight: 700;
   font-family: 'Rubik', sans-serif;
   line-height: 1.34;
-  color: #1a1a1a;
+  color: var(--tinta);
 }
 
 .card-author {
   font-size: 0.9rem;
   font-style: italic;
-  color: #666;
+  color: var(--texto-4);
 }
 
 /* shared mobile layout for every .edicao-grid (Nesta edição + the
@@ -350,10 +402,10 @@ body {
 /* --- Edições anteriores --- */
 #edicoes-anteriores { max-width: 1000px; }
 
-.edicao-accordion { border-top: 1px solid #e6e5e0; }
+.edicao-accordion { border-top: 1px solid var(--linha-1); }
 
 .edicao-accordion-item {
-  border-bottom: 1px solid #e6e5e0;
+  border-bottom: 1px solid var(--linha-1);
 }
 
 .edicao-accordion-item summary {
@@ -379,21 +431,21 @@ body {
   font-family: 'Rubik', sans-serif;
   font-weight: 700;
   font-size: 1.15rem;
-  color: #1a1a1a;
+  color: var(--tinta);
 }
 
 .edicao-accordion-item summary .edicao-accordion-date {
   font-size: 0.7rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: #aaa;
+  color: var(--legenda-1);
 }
 
 .edicao-accordion-item summary .edicao-accordion-icon {
   flex: 0 0 auto;
   width: 22px;
   height: 22px;
-  color: #888;
+  color: var(--texto-6);
   transition: transform 0.25s ease, color 0.2s ease;
 }
 
@@ -404,7 +456,7 @@ body {
 }
 
 .edicao-accordion-item:hover summary .edicao-accordion-num,
-.edicao-accordion-item:hover summary .edicao-accordion-icon { color: #1a1a1a; }
+.edicao-accordion-item:hover summary .edicao-accordion-icon { color: var(--tinta); }
 
 .edicao-accordion-item[open] summary .edicao-accordion-icon { transform: rotate(45deg); }
 
@@ -424,7 +476,7 @@ body {
 .ficha {
   margin-top: 0.5rem;
   padding: 2.6rem 2.8rem 2.2rem;
-  background: #e3e2dd;
+  background: var(--caixa);
 }
 
 .ficha-roles {
@@ -441,7 +493,7 @@ body {
   margin-bottom: 0.2rem;
   font-weight: 700;
   font-size: 1rem;
-  color: #1a1a1a;
+  color: var(--tinta);
 }
 
 .ficha-role .role-names {
@@ -451,33 +503,33 @@ body {
 .ficha-role .role-names li {
   font-size: 0.98rem;
   line-height: 1.5;
-  color: #4a4a4a;
+  color: var(--texto-2);
 }
 
 .ficha-foot {
   margin-top: 0.6rem;
   padding-top: 1.7rem;
-  border-top: 1px solid rgba(0, 0, 0, 0.12);
+  border-top: 1px solid var(--linha-caixa);
 }
 
 .ficha-foot p {
   margin-bottom: 1.1rem;
   font-size: 0.98rem;
   line-height: 1.55;
-  color: #4a4a4a;
+  color: var(--texto-2);
 }
 
 .ficha-foot p:last-child { margin-bottom: 0; }
 
-.ficha-foot strong { font-weight: 700; color: #1a1a1a; }
+.ficha-foot strong { font-weight: 700; color: var(--tinta); }
 
 .ficha-foot a {
-  color: #1a1a1a;
+  color: var(--tinta);
   text-decoration: none;
-  border-bottom: 1px solid #b3b1a9;
+  border-bottom: 1px solid var(--linha-4);
 }
 
-.ficha-foot a:hover { border-bottom-color: #1a1a1a; }
+.ficha-foot a:hover { border-bottom-color: var(--tinta); }
 
 @media (max-width: 600px) {
   .ficha { padding: 2rem 1.6rem 1.8rem; }
@@ -506,7 +558,7 @@ body {
   height: 118px;
   border-radius: 8px;
   overflow: hidden;
-  background: #f5f0ed;
+  background: var(--azulejo);
 }
 
 .ponto-logo img {
@@ -521,13 +573,13 @@ body {
   font-size: 1.15rem;
   font-weight: 700;
   font-family: 'Rubik', sans-serif;
-  color: #1a1a1a;
+  color: var(--tinta);
 }
 
 .ponto-place {
   font-size: 0.92rem;
   font-style: italic;
-  color: #666;
+  color: var(--texto-4);
 }
 
 /* --- Ponto com ligação ao site --- */
@@ -536,7 +588,7 @@ a.ponto-logo:hover { opacity: 0.75; }
 .ponto-name a {
   color: inherit;
   text-decoration: underline;
-  text-decoration-color: #c9c5bd;
+  text-decoration-color: var(--linha-4x);
   text-underline-offset: 0.2em;
 }
 .ponto-name a:hover { text-decoration-color: currentColor; }
@@ -554,16 +606,16 @@ a.ponto-logo:hover { opacity: 0.75; }
   font-size: 0.72rem;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: #aaa;
+  color: var(--legenda-1);
 }
 
 .contacto-value a {
-  color: #1a1a1a;
+  color: var(--tinta);
   text-decoration: none;
-  border-bottom: 1px solid #b3b1a9;
+  border-bottom: 1px solid var(--linha-4);
 }
 
-.contacto-value a:hover { border-bottom-color: #1a1a1a; }
+.contacto-value a:hover { border-bottom-color: var(--tinta); }
 
 /* --- Eventos --- */
 #eventos { max-width: 1000px; }
@@ -576,12 +628,12 @@ a.ponto-logo:hover { opacity: 0.75; }
   font-size: 0.72rem;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: #aaa;
+  color: var(--legenda-1);
 }
 
 .eventos-empty {
   font-style: italic;
-  color: #999;
+  color: var(--texto-7);
 }
 
 .evento {
@@ -610,7 +662,7 @@ a.ponto-logo:hover { opacity: 0.75; }
   font-size: 0.66rem;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: #b0b0b0;
+  color: var(--legenda-2);
 }
 
 .evento-name {
@@ -618,18 +670,18 @@ a.ponto-logo:hover { opacity: 0.75; }
   font-size: 1.5rem;
   font-weight: 700;
   font-family: 'Rubik', sans-serif;
-  color: #1a1a1a;
+  color: var(--tinta);
 }
 
 .evento-tagline {
   margin-bottom: 1.1rem;
   font-size: 1rem;
   font-style: italic;
-  color: #666;
+  color: var(--texto-4);
 }
 
-.evento-when { font-size: 0.98rem; color: #444; }
-.evento-where { font-size: 0.98rem; color: #777; }
+.evento-when { font-size: 0.98rem; color: var(--texto-1); }
+.evento-where { font-size: 0.98rem; color: var(--texto-5); }
 
 .evento-gallery {
   flex: 0 0 auto;
@@ -698,7 +750,7 @@ a.ponto-logo:hover { opacity: 0.75; }
   align-items: center;
   justify-content: center;
   gap: 0.55em;
-  color: #888;
+  color: var(--texto-6);
 }
 
 .footer-tag .footer-brand {
@@ -707,15 +759,15 @@ a.ponto-logo:hover { opacity: 0.75; }
   font-size: 1.2rem;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: #1a1a1a;
+  color: var(--tinta);
 }
 
-.footer-tag .footer-sep { color: #ccc; }
+.footer-tag .footer-sep { color: var(--linha-3); }
 
 .footer-tag em {
   font-style: italic;
   font-size: 0.9rem;
-  color: #777;
+  color: var(--texto-5);
 }
 
 .footer-friso {
@@ -731,7 +783,7 @@ a.ponto-logo:hover { opacity: 0.75; }
   gap: 1.6rem 3.4rem;
   margin-top: 3rem;
   padding-top: 2rem;
-  border-top: 1px solid #e6e5e0;
+  border-top: 1px solid var(--linha-1);
 }
 .extra:last-child { text-align: right; }
 .extra-label {
@@ -739,7 +791,7 @@ a.ponto-logo:hover { opacity: 0.75; }
   font-size: 0.62rem;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: #b0b0b0;
+  color: var(--legenda-2);
 }
 .extra ul { list-style: none; }
 .extra li {
@@ -748,9 +800,9 @@ a.ponto-logo:hover { opacity: 0.75; }
   font-family: 'Rubik', sans-serif;
   font-weight: 700;
   line-height: 1.35;
-  color: #1a1a1a;
+  color: var(--tinta);
 }
-.extra-fmt { font-weight: 400; font-style: italic; font-size: 0.88rem; color: #777; font-family: inherit; }
+.extra-fmt { font-weight: 400; font-style: italic; font-size: 0.88rem; color: var(--texto-5); font-family: inherit; }
 
 /* --- Ponto sem logo --- */
 .ponto-logo-placeholder {
@@ -764,17 +816,17 @@ a.ponto-logo:hover { opacity: 0.75; }
 }
 
 /* --- Próximo evento / fotos --- */
-.evento-proximo { font-size: 1.05rem; line-height: 1.6; color: #444; }
-.evento-sep { border: 0; border-top: 1px solid #e6e5e0; margin: 3rem 0; }
+.evento-proximo { font-size: 1.05rem; line-height: 1.6; color: var(--texto-1); }
+.evento-sep { border: 0; border-top: 1px solid var(--linha-1); margin: 3rem 0; }
 .evento-fotos { flex: 1 1 100%; margin-top: 0.6rem; }
 .evento-fotos summary {
   cursor: pointer;
   font-size: 0.78rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: #777;
+  color: var(--texto-5);
 }
-.evento-fotos summary:hover { color: #1a1a1a; }
+.evento-fotos summary:hover { color: var(--tinta); }
 .evento-fotos-grid { column-count: 3; column-gap: 0.7rem; margin-top: 1.2rem; }
 .evento-fotos-grid img {
   width: 100%;
@@ -793,14 +845,14 @@ a.ponto-logo:hover { opacity: 0.75; }
 .edicao-credits {
   margin-top: 2.4rem;
   padding: 1.8rem 2rem 0.9rem;
-  background: #e3e2dd;
+  background: var(--caixa);
 }
 .credits-title {
   margin-bottom: 1.2rem;
   font-size: 0.62rem;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: #8a8880;
+  color: var(--legenda-4);
 }
 .credits-roles { column-count: 3; column-gap: 2.4rem; }
 @media (max-width: 600px) {
@@ -825,10 +877,10 @@ a.ponto-logo:hover { opacity: 0.75; }
 .section-larga { max-width: 1000px; }
 .voltar { margin-bottom: 2.4rem; }
 .voltar a, .evento-link a, .ver-no-site a {
-  color: #555; text-decoration: none; border-bottom: 1px solid #ccc;
+  color: var(--texto-3); text-decoration: none; border-bottom: 1px solid var(--linha-3);
   font-size: 0.9rem; letter-spacing: 0.04em;
 }
-.voltar a:hover, .evento-link a:hover, .ver-no-site a:hover { color: #1a1a1a; border-bottom-color: #1a1a1a; }
+.voltar a:hover, .evento-link a:hover, .ver-no-site a:hover { color: var(--tinta); border-bottom-color: var(--tinta); }
 .evento-destaque .evento-poster { width: 220px; }
 h1.evento-name { font-size: 2rem; line-height: 1.2; }
 .fotos-titulo { margin-top: 3.6rem; }
@@ -883,3 +935,48 @@ h1.evento-name { font-size: 2rem; line-height: 1.2; }
   .lb-prev { left: 0.4rem; }
   .lb-next { right: 0.4rem; }
 }
+
+/* ===== Modo escuro ===== */
+.tema-btn {
+  position: absolute;
+  z-index: 3;
+  top: 1.1rem;
+  right: 1.4rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0.6rem;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--texto-3);
+  cursor: pointer;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+.tema-btn:hover { color: var(--tinta); background: var(--caixa); }
+.tema-btn svg { display: block; width: 100%; height: 100%; }
+@media (max-width: 600px) { .tema-btn { top: 0.4rem; right: 0.5rem; } }
+
+.logo-wrap .logo-escuro { display: none; }
+html[data-tema="escuro"] .logo-wrap .logo-claro { display: none; }
+html[data-tema="escuro"] .logo-wrap .logo-escuro { display: block; }
+/* o preto do logótipo funde-se com o fundo, como o branco no modo claro */
+html[data-tema="escuro"] .logo-wrap { background: var(--fundo); }
+html[data-tema="escuro"] .logo-wrap img { mix-blend-mode: lighten; }
+
+/* friso: inversão que faz o branco coincidir com o fundo */
+html[data-tema="escuro"] .site-header::before,
+html[data-tema="escuro"] .footer-friso { filter: invert(0.89); }
+
+/* desenhos e logos: tinta preta sobre um azulejo cor de papel */
+html[data-tema="escuro"] .carica:not(.carica-placeholder) {
+  background: var(--azulejo);
+  border-radius: 8px;
+  overflow: hidden;
+  isolation: isolate;
+}
+html[data-tema="escuro"] .ponto-logo { isolation: isolate; }
+html[data-tema="escuro"] .carica img,
+html[data-tema="escuro"] .ponto-logo img { mix-blend-mode: multiply; }
+
+html[data-tema="escuro"] .evento-poster img { filter: brightness(0.92); }
+html[data-tema="escuro"] .ponto-place a { color: var(--texto-3); }

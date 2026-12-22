@@ -15,6 +15,15 @@
   <meta property="og:image:height" content="630">
   <link rel="icon" type="image/png" href="/favicon.png">
   <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@700;900&family=Source+Sans+Serif+4:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <script>
+    // Tema: a escolha guardada ou, se não houver, a do aparelho (aqui no topo para não piscar)
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('tema'); } catch (e) {}
+      if (t !== 'claro' && t !== 'escuro') t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'escuro' : 'claro';
+      document.documentElement.setAttribute('data-tema', t);
+    })();
+  </script>
   <link rel="stylesheet" href="/estilo.css">
 </head>
 <body class="pagina">
