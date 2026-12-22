@@ -530,6 +530,17 @@ body {
   color: #666;
 }
 
+/* --- Ponto com ligação ao site --- */
+a.ponto-logo { display: block; transition: opacity 0.2s; }
+a.ponto-logo:hover { opacity: 0.75; }
+.ponto-name a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: #c9c5bd;
+  text-underline-offset: 0.2em;
+}
+.ponto-name a:hover { text-decoration-color: currentColor; }
+
 /* --- Contactos --- */
 #contactos { max-width: 1000px; }
 
